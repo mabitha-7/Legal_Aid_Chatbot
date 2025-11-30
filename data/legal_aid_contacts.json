@@ -1,0 +1,20 @@
+{
+  "Chennai": {
+    "office": "District Legal Services Authority, Chennai District Court Campus",
+    "phone": "044-25342441",
+    "toll_free": "1800-4252-441",
+    "email": "chennai.dlsa-tn@nic.in"
+  },
+  "Madurai": {
+    "office": "District Legal Services Authority, Madurai Bench High Court",
+    "phone": "0452-2530869",
+    "toll_free": "1800-4252-441",
+    "email": "madurai.dlsa-tn@nic.in"
+  },
+  "Tirunelveli": {
+    "office": "District Legal Services Authority, Tirunelveli Combined Court Complex",
+    "phone": "0462-2575066",
+    "toll_free": "1800-4252-441",
+    "email": "tirunelveli.dlsa-tn@nic.in"
+  }
+}

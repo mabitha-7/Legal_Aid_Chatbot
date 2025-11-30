@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LawMate</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600&display=swap');
+
+    body {
+      font-family: "Noto Sans Tamil", sans-serif;
+      background: linear-gradient(135deg, #fff7e1, #fbeec1, #f9e79f);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      padding: 35px;
+      width: 90%;
+      max-width: 440px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      color: #5b3b00;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fffef9;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 11px;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    #submit-btn {
+      background-color: #d4af37;
+    }
+
+    #voice-btn {
+      background-color: #6c757d;
+    }
+
+    #output {
+      margin-top: 25px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid #e0c97d;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 15px;
+      color: #333;
+      white-space: pre-line;
+      line-height: 1.6;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚖️ LawMate</h1>
+    <input type="text" id="law-input" placeholder="உங்கள் சட்ட கேள்வியை உள்ளிடவும்...">
+    <input type="text" id="district-input" placeholder="உங்கள் மாவட்டத்தை உள்ளிடவும்...">
+    <div class="btn-group">
+      <button id="submit-btn">Get Help</button>
+      <button id="voice-btn">🎤 Voice Input</button>
+    </div>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const laws = {
+      land: { law: "சொத்து பரிமாற்ற சட்டம் (Transfer of Property Act, 1882)", section: "பிரிவு 5 முதல் 53 வரை", year: "1882", description: "இந்த சட்டம் சொத்து மாற்றம் மற்றும் உரிமைகள் குறித்த விதிகளை வரையறுக்கிறது." },
+      marriage: { law: "இந்துத் திருமண சட்டம் (Hindu Marriage Act, 1955)", section: "பிரிவு 5 முதல் 13 வரை", year: "1955", description: "இந்த சட்டம் திருமண நிபந்தனைகள் மற்றும் விவாகரத்து பற்றிய விதிகளை குறிப்பிடுகிறது." },
+      child: { law: "POCSO சட்டம் (2012)", section: "பிரிவு 7 முதல் 11 வரை", year: "2012", description: "இந்த சட்டம் குழந்தைகளை பாலியல் குற்றங்களிலிருந்து பாதுகாக்கும் விதிகளை வகுக்கிறது." },
+      labour: { law: "தொழிலாளர் நலன் சட்டம் (Labour Codes, 2020)", section: "பல்வேறு பிரிவுகள்", year: "2020", description: "இந்த சட்டம் தொழிலாளர்களின் பாதுகாப்பு, சம்பளம் மற்றும் நலன்களை உறுதிப்படுத்துகிறது." },
+      consumer: { law: "நுகர்வோர் பாதுகாப்பு சட்டம் (Consumer Protection Act, 2019)", section: "பிரிவு 2 முதல் 21 வரை", year: "2019", description: "இந்த சட்டம் நுகர்வோரின் உரிமைகள் மற்றும் புகார் தீர்வுகளை கையாள்கிறது." },
+      crime: { law: "இந்திய தண்டனைச் சட்டம் (IPC, 1860)", section: "பிரிவு 1 முதல் 511 வரை", year: "1860", description: "இந்த சட்டம் குற்றங்கள் மற்றும் தண்டனைகள் குறித்த விதிகளை கொண்டுள்ளது." },
+      education: { law: "கல்வி உரிமை சட்டம் (RTE, 2009)", section: "பிரிவு 3 முதல் 10 வரை", year: "2009", description: "6 முதல் 14 வயது குழந்தைகளுக்கு இலவச மற்றும் கட்டாயக் கல்வி வழங்கப்படுகிறது." },
+      women: { law: "பெண்கள் பாதுகாப்பு சட்டம் (DV Act, 2005)", section: "அனைத்து பிரிவுகள்", year: "2005", description: "இந்த சட்டம் பெண்களை குடும்ப வன்முறையிலிருந்து பாதுகாக்கும் விதிகளை கொண்டுள்ளது." },
+      cyber: { law: "தகவல் தொழில்நுட்ப சட்டம் (IT Act, 2000)", section: "பிரிவு 43 முதல் 67 வரை", year: "2000", description: "இந்த சட்டம் இணைய குற்றங்கள் மற்றும் ஆன்லைன் பாதுகாப்பு குறித்த விதிகளை வகுக்கிறது." },
+      traffic: { law: "மோட்டார் வாகனச் சட்டம் (Motor Vehicles Act, 1988)", section: "பிரிவு 112 முதல் 185 வரை", year: "1988", description: "இந்த சட்டம் போக்குவரத்து விதிகள் மற்றும் அபராதங்களை குறிக்கிறது." }
+    };
+
+    const keywords = {
+      land: ["land", "property", "sothu", "நிலம்", "நிலப்பிரச்சனை", "நிலபிரச்சனை", "நில பிரச்சனை", "சொத்து", "லாண்ட்", "நில உரிமை", "சொத்து உரிமை", "property issue", "land dispute"],
+      marriage: ["marriage", "திருமணம்", "திருமண பிரச்சனை", "மண உறவு", "விவாகரத்து", "திருமணம் சம்பந்தமான", "மண பிரச்சனை"],
+      child: ["child", "minor", "குழந்தை", "குழந்தைகள்", "குழந்தை பாதுகாப்பு", "குழந்தை குற்றம்", "பிள்ளை", "பிள்ளைகள்"],
+      labour: ["labour", "worker", "employee", "தொழிலாளர்", "தொழிலாளர்கள்", "வேலைக்காரர்", "தொழில் பிரச்சனை"],
+      consumer: ["consumer", "buyer", "நுகர்வோர்", "வாங்குபவர்", "பொருள் புகார்", "நுகர்வோர் உரிமை"],
+      crime: ["crime", "குற்றம்", "திருட்டு", "மோசடி", "கொலை", "தண்டனை"],
+      education: ["education", "school", "கல்வி", "மாணவர்", "பள்ளி", "படிப்பு உரிமை", "கல்வி உரிமை"],
+      women: ["women", "பெண்", "பெண்கள்", "பெண்கள் பாதுகாப்பு", "பெண் உரிமை", "வன்முறை", "Domestic Violence"],
+      cyber: ["cyber", "internet", "ஆன்லைன்", "இணையம்", "மின்னஞ்சல் மோசடி", "சைபர் குற்றம்", "hacking"],
+      traffic: ["traffic", "road", "போக்குவரத்து", "சாலை", "வாகன அபராதம்", "வாகன பதிவு"]
+    };
+
+    const output = document.getElementById("output");
+    let tamilVoice = null;
+
+    function loadVoices() {
+      const voices = speechSynthesis.getVoices();
+      tamilVoice = voices.find(v => v.lang === "ta-IN") || voices.find(v => v.lang.startsWith("en"));
+    }
+    speechSynthesis.onvoiceschanged = loadVoices;
+
+    function speakTamil(text) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = tamilVoice ? tamilVoice.lang : "ta-IN";
+      utter.voice = tamilVoice;
+      utter.rate = 0.95;
+      speechSynthesis.speak(utter);
+    }
+
+    function getLaw(userInput, district) {
+      userInput = userInput.toLowerCase().replace(/\s+/g, '');
+      let foundKey = null;
+
+      for (let key in keywords) {
+        for (let word of keywords[key]) {
+          const cleanWord = word.toLowerCase().replace(/\s+/g, '');
+          if (userInput.includes(cleanWord)) {
+            foundKey = key;
+            break;
+          }
+        }
+        if (foundKey) break;
+      }
+
+      if (foundKey) {
+        const info = laws[foundKey];
+        const text = `📘 சட்டம்: ${info.law}\n📖 பிரிவு: ${info.section}\n📅 ஆண்டு: ${info.year}\n📝 விளக்கம்: ${info.description}\n📍 மாவட்டம்: ${district}\n🏛️ மாவட்ட சட்ட சேவை ஆணையம், ${district}\n☎️ தொலைபேசி: 0462-2575066\n📞 இலவச அழைப்பு: 1800-4252-441`;
+        output.innerText = text;
+        speakTamil(text);
+      } else {
+        const notFound = "மன்னிக்கவும், அதற்கான தகவல் தற்போது இல்லை.";
+        output.innerText = notFound;
+        speakTamil(notFound);
+      }
+    }
+
+    document.getElementById("submit-btn").addEventListener("click", () => {
+      const lawInput = document.getElementById("law-input").value;
+      const district = document.getElementById("district-input").value || "திருநெல்வேலி";
+      getLaw(lawInput, district);
+    });
+
+    document.getElementById("voice-btn").addEventListener("click", () => {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'ta-IN';
+      recognition.start();
+      recognition.onresult = (event) => {
+        const voiceText = event.results[0][0].transcript;
+        document.getElementById("law-input").value = voiceText;
+      };
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* ---------- General Page Styling ---------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.7)),
+    url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1470&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* ---------- Chat Container ---------- */
+.chat-container {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  padding: 35px 25px;
+  text-align: center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.chat-container:hover {
+  transform: scale(1.02);
+}
+
+/* ---------- Header ---------- */
+.chat-container h1 {
+  font-size: 32px;
+  color: #fff;
+  margin-bottom: 15px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- Input Form ---------- */
+form input {
+  width: 80%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  margin: 8px 0;
+  font-size: 16px;
+  text-align: center;
+}
+
+form button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* ---------- Response Box ---------- */
+.response-box {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  padding: 20px;
+  color: #000;
+  margin-top: 20px;
+  display: none;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+}

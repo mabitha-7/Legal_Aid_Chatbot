@@ -1,0 +1,62 @@
+{
+  "Chennai": {
+    "office": "District Legal Services Authority, Chennai District Court Complex, Chennai - 600104",
+    "contact": "044-25342040"
+  },
+  "Madurai": {
+    "office": "District Legal Services Authority, Madurai District Court, Madurai - 625020",
+    "contact": "0452-2530942"
+  },
+  "Tirunelveli": {
+    "office": "District Legal Services Authority, Tirunelveli District Court Complex, Tirunelveli - 627002",
+    "contact": "0462-2322785"
+  },
+  "Coimbatore": {
+    "office": "District Legal Services Authority, Coimbatore District Court, Coimbatore - 641018",
+    "contact": "0422-2301077"
+  },
+  "Salem": {
+    "office": "District Legal Services Authority, Salem District Court, Salem - 636007",
+    "contact": "0427-2412600"
+  },
+  "Erode": {
+    "office": "District Legal Services Authority, Erode District Court Complex, Erode - 638011",
+    "contact": "0424-2263566"
+  },
+  "Trichy": {
+    "office": "District Legal Services Authority, Tiruchirappalli District Court, Trichy - 620001",
+    "contact": "0431-2413500"
+  },
+  "Vellore": {
+    "office": "District Legal Services Authority, Vellore District Court, Vellore - 632009",
+    "contact": "0416-2225095"
+  },
+  "Thanjavur": {
+    "office": "District Legal Services Authority, Thanjavur District Court, Thanjavur - 613009",
+    "contact": "04362-230443"
+  },
+  "Dindigul": {
+    "office": "District Legal Services Authority, Dindigul District Court, Dindigul - 624001",
+    "contact": "0451-2460633"
+  },
+  "Thiruvannamalai": {
+    "office": "District Legal Services Authority, Thiruvannamalai District Court, Thiruvannamalai - 606601",
+    "contact": "04175-233600"
+  },
+  "Kanyakumari": {
+    "office": "District Legal Services Authority, Nagercoil District Court, Kanyakumari - 629001",
+    "contact": "04652-275801"
+  },
+  "Cuddalore": {
+    "office": "District Legal Services Authority, Cuddalore District Court, Cuddalore - 607001",
+    "contact": "04142-222372"
+  },
+  "Villupuram": {
+    "office": "District Legal Services Authority, Villupuram District Court, Villupuram - 605602",
+    "contact": "04146-224351"
+  },
+  "Dharmapuri": {
+    "office": "District Legal Services Authority, Dharmapuri District Court, Dharmapuri - 636705",
+    "contact": "04342-260299"
+  }
+}
