@@ -146,7 +146,6 @@ http://127.0.0.1:5000/
 * 🌐 Multi-language support
 * 🎤 Voice input (Speech-to-Text)
 * 📱 Mobile-friendly or app version
-* ☁️ Deployment on cloud platforms
 
 ---
 
